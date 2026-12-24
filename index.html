@@ -111,8 +111,8 @@ h1 em {display:block;color:var(--gelo);font-weight:400}
 .horario strong {display:block;color:white;font-weight:600;font-size:1.12rem}
 .hero .js-tel {display:none;color:white;border-color:#98afbf;background:#0f25364d}
 .hero .js-tel:hover {background:#2f5f7f}
-.retrato {position:relative;overflow:hidden;height:clamp(260px,75vw,360px);margin:6px auto 0}
-.retrato img {position:absolute;width:clamp(315px,92vw,450px);height:auto;left:50%;transform:translate(-52%,-14.6%);clip-path:url(#recorte)}
+.retrato {position:relative;overflow:hidden;height:clamp(340px,95vw,460px);margin:6px auto 0}
+.retrato img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}
 .areas h2 {display:flex;align-items:center;gap:24px}
 .areas h2::after {content:"";height:1px;flex:1;background:var(--linha)}
 .servicos {list-style:none;display:grid;gap:22px}
@@ -183,7 +183,7 @@ footer .botao.js-tel:hover {background:var(--petroleo)}
   .horario strong {font-size:1.28rem}
   .horario svg {width:38px;height:38px}
   .retrato {position:absolute;inset:0 -4% 0 auto;width:50%;margin:0;height:auto}
-  .retrato img {width:min(116%,650px);bottom:0;transform:translate(-52%,23.5%)}
+  .retrato img {object-position:50% 10%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
   .areas h2 {gap:36px;margin-bottom:42px}
   .servicos {grid-template-columns:repeat(3,1fr);gap:0}
   .servicos li,.servicos li+li {padding:0 28px 32px}
@@ -223,6 +223,23 @@ footer .botao.js-tel:hover {background:var(--petroleo)}
   .plantao .botao,footer .botao {padding-inline:13px;font-size:.925rem}
   .plantao .acoes,footer .acoes {gap:8px}
 }
+
+.avaliacoes {padding:72px 0;background:var(--claro);overflow:hidden}
+.avaliacoes .topo {display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px;margin-bottom:30px}
+.avaliacoes h2 {font:400 clamp(1.8rem,4vw,2.6rem)/1.15 var(--serifa);color:var(--marinho)}
+.nota {display:flex;align-items:center;gap:10px;color:var(--marinho);font-weight:650}
+.nota b {font:400 2.2rem/1 var(--serifa)}
+.estrelas {color:#e3a312;letter-spacing:2px}
+.esteira {display:flex;gap:20px;width:max-content;animation:rolar 40s linear infinite}
+.carrossel:hover .esteira,.carrossel:focus-within .esteira {animation-play-state:paused}
+.carrossel {mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.cartao {width:min(340px,80vw);flex:none;background:white;border:1px solid var(--linha);border-radius:10px;padding:24px 24px 20px;display:flex;flex-direction:column;gap:14px}
+.cartao blockquote {font:400 1.12rem/1.5 var(--serifa);color:var(--marinho)}
+.cartao cite {font-style:normal;font-size:.85rem;color:var(--texto);display:flex;align-items:center;gap:8px;margin-top:auto}
+.cartao cite svg {width:16px;height:16px}
+.ver-google {display:inline-flex;margin-top:28px;font-weight:650;color:var(--petroleo)}
+@keyframes rolar {to {transform:translateX(calc(-50% - 10px))}}
+@media (prefers-reduced-motion:reduce){.esteira{animation:none;flex-wrap:wrap;width:auto}.carrossel{mask-image:none}}
 </style>
 </head>
 <body>
@@ -290,7 +307,7 @@ footer .botao.js-tel:hover {background:var(--petroleo)}
         </div>
       </div>
       <div class="retrato">
-        <img src="img/palestra.jpg" width="1080" height="1440" alt="Renato Bassi Pereira de terno, com microfone, durante uma palestra" fetchpriority="high">
+        <img src="img/retrato.jpg" width="1080" height="1440" alt="Renato Bassi Pereira, advogado criminalista, de terno e gravata" fetchpriority="high">
       </div>
     </div>
   </section>
@@ -340,6 +357,19 @@ footer .botao.js-tel:hover {background:var(--petroleo)}
     </ul>
   </section>
 
+
+  <section id="avaliacoes" class="avaliacoes" aria-labelledby="titulo-avaliacoes">
+    <div class="wrap topo">
+      <div>
+        <p class="rotulo">Avaliações no Google</p>
+        <h2 id="titulo-avaliacoes">O que dizem os clientes</h2>
+      </div>
+      <p class="nota"><b>5,0</b><span class="estrelas" aria-hidden="true">★★★★★</span><span>21 avaliações</span></p>
+    </div>
+    <div class="carrossel" aria-label="Avaliações de clientes no Google"><div class="esteira" id="esteira"></div></div>
+    <div class="wrap"><a class="ver-google" href="https://www.google.com/maps?cid=1834560526477969586" target="_blank" rel="noopener">Ver as 21 avaliações no Google →</a></div>
+  </section>
+
   <section id="plantao" class="plantao">
     <div class="wrap dupla">
       <div>
@@ -352,7 +382,7 @@ footer .botao.js-tel:hover {background:var(--petroleo)}
           <a class="botao js-tel" href="tel:+5541997370409" aria-label="Ligar para (41) 99737-0409"><svg aria-hidden="true"><use href="#fone"/></svg>(41) 99737-0409</a>
         </div>
       </div>
-      <img src="img/plantao.webp" alt="Celular sobre a mesa de um escritório à noite" width="1080" height="720" loading="lazy">
+      <img src="img/palestra-terno.jpg" alt="Renato Bassi Pereira palestrando sobre advocacia criminal" width="1200" height="800" loading="lazy">
     </div>
   </section>
 
@@ -425,6 +455,17 @@ footer .botao.js-tel:hover {background:var(--petroleo)}
   document.querySelectorAll('.js-whats').forEach(function(a){a.addEventListener('click',function(){conv(s.convWhats,'clique_whatsapp')})});
   document.querySelectorAll('.js-tel').forEach(function(a){a.addEventListener('click',function(){conv(s.convTel,'clique_telefone')})});
 })();
+</script>
+<script>
+window.AVALIACOES=[
+ {t:"Melhor advogado criminalista do Brasil.",a:"Higor"},
+ {t:"Profissional excelente, que preza pelo ótimo serviço prestado.",a:"Cliente no Google"},
+ {t:"Sempre deixando informado o andamento do processo, recomendo a todos.",a:"Cliente no Google"},
+ {t:"Doutor Renato entendeu nosso desespero naquele momento.",a:"Cliente no Google"}
+];
+(function(){var e=document.getElementById("esteira");if(!e)return;var g='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.5-.2-2.2H12v4.2h6a5 5 0 0 1-2.2 3.3v2.7h3.5c2-1.9 3.3-4.7 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.5-2.7c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.6H2.1v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.7 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.1a11 11 0 0 0 0 9.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.1-3.1A11 11 0 0 0 2.1 7.1l3.6 2.8C6.6 7.3 9.1 5.4 12 5.4z"/></svg>';
+var h=AVALIACOES.map(function(r){return '<figure class="cartao"><span class="estrelas" aria-label="5 estrelas">★★★★★</span><blockquote>“'+r.t+'”</blockquote><cite>'+g+r.a+'</cite></figure>'}).join("");
+var n=Math.max(2,Math.ceil(8/AVALIACOES.length));var x="";for(var i=0;i<n;i++)x+=h;e.innerHTML=x+x.replace(/<figure class="cartao">/g,'<figure class="cartao" aria-hidden="true">');})();
 </script>
 </body>
 </html>
